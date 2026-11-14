@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+import { isoDate } from '../lib/writeups';
+
+interface Props {
+  posts: CollectionEntry<'writeups'>[];
+}
+const { posts } = Astro.props;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="dim">total 0</p>
+  ) : (
+    <ul class="listing">
+      {posts.map((post) => (
+        <li>
+          <time datetime={post.data.date.toISOString()}>{isoDate(post.data.date)}</time>
+          <div>
+            <a href={url(`/writeups/${post.id}/`)}>{post.data.title}</a>
+            {post.data.draft && <span class="tag tag-warn">draft</span>}
+            <p class="dim">{post.data.description}</p>
+            {post.data.tags.length > 0 && (
+              <p class="tags">
+                {post.data.tags.map((tag) => (
+                  <span class="tag">#{tag}</span>
+                ))}
+              </p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

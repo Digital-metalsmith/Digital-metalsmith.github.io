@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Prompt from '../components/Prompt.astro';
+import { projects } from '../data/projects';
+---
+
+<Base title="Projects" description="Security and forensics tools I have built.">
+  <Prompt as="h1" cmd="ls -l projects/" label="Projects" />
+  <p class="dim">total {projects.length}</p>
+  {
+    projects.map((project) => (
+      <section class="project">
+        <span class="status" data-status={project.status}>[{project.status}]</span>
+        <h2>{project.name}</h2>
+        <p>{project.summary}</p>
+        <ul>
+          {project.details.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+        <p class="tags">
+          {project.stack.map((item) => (
+            <span class="tag">{item}</span>
+          ))}
+        </p>
+        {project.repo && (
+          <p>
+            <a href={project.repo}>source</a>
+          </p>
+        )}
+      </section>
+    ))
+  }
+</Base>

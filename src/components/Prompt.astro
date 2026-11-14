@@ -1,0 +1,23 @@
+---
+import { site } from '../site';
+
+interface Props {
+  cmd: string;
+  /** Plain-language heading for screen readers, e.g. "Projects". */
+  label?: string;
+  as?: 'h1' | 'h2' | 'p';
+  path?: string;
+}
+const { cmd, label, as: Tag = 'p', path = '~' } = Astro.props;
+---
+
+<Tag class="prompt">
+  {label && <span class="sr-only">{label}</span>}
+  <span aria-hidden={label ? 'true' : undefined}>
+    <span class="prompt-user">{site.handle}@{site.host}</span><span class="prompt-sep">:</span><span
+      class="prompt-path">{path}</span
+    ><span class="prompt-sep">$</span>
+    <span class="prompt-cmd">{cmd}</span>
+  </span>
+  <slot />
+</Tag>

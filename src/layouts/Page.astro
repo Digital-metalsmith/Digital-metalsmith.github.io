@@ -1,0 +1,14 @@
+---
+// Layout for standalone Markdown pages such as about.md.
+import Base from './Base.astro';
+import Prompt from '../components/Prompt.astro';
+
+const { frontmatter } = Astro.props;
+---
+
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <Prompt as="h1" cmd={frontmatter.cmd ?? `cat ${frontmatter.title}`} label={frontmatter.title} />
+  <article class="prose">
+    <slot />
+  </article>
+</Base>

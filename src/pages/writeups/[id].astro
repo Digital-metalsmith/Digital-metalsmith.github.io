@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Prompt from '../../components/Prompt.astro';
+import { url } from '../../lib/url';
+import { getWriteups, isoDate } from '../../lib/writeups';
+
+export async function getStaticPaths() {
+  const posts = await getWriteups();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.description}>
+  <Prompt cmd={`cat ${post.id}.md`} path="~/writeups" />
+  <header class="post-meta">
+    <h1>{post.data.title}</h1>
+    <p class="dim">
+      <time datetime={post.data.date.toISOString()}>{isoDate(post.data.date)}</time>
+      {post.data.tags.map((tag) => <span class="tag"> #{tag}</span>)}
+      {post.data.draft && <span class="tag tag-warn">draft</span>}
+    </p>
+  </header>
+  <article class="prose">
+    <Content />
+  </article>
+  <p class="more"><a href={url('/writeups/')}>cd ..</a></p>
+</Base>

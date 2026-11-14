@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Prompt from '../components/Prompt.astro';
+import WriteupList from '../components/WriteupList.astro';
+import { site } from '../site';
+import { url } from '../lib/url';
+import { getWriteups } from '../lib/writeups';
+import { projects } from '../data/projects';
+
+const latest = (await getWriteups()).slice(0, 3);
+---
+
+<Base>
+  <Prompt cmd="whoami" />
+  <h1 class="whoami">
+    <span class="name">{site.name}</span>
+    <span class="role">{site.role}</span>
+  </h1>
+
+  <Prompt cmd="cat intro.txt" />
+  <div class="output">
+    <p>
+      I study how systems get broken into and how to prove what happened afterwards. This site holds the
+      things I build and the things I write up along the way.
+    </p>
+    <p class="more"><a href={url('/about/')}>more about me</a></p>
+  </div>
+
+  <Prompt as="h2" cmd="ls projects/" label="Projects" />
+  <ul class="listing wide">
+    {
+      projects.map((project) => (
+        <li>
+          <span class="tag">{project.name}/</span>
+          <div>{project.summary}</div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="more"><a href={url('/projects/')}>all projects</a></p>
+
+  <Prompt as="h2" cmd="ls -t writeups/ | head -3" label="Latest writeups" />
+  <WriteupList posts={latest} />
+  <p class="more"><a href={url('/writeups/')}>all writeups</a></p>
+
+  <Prompt cmd=""><span class="cursor" aria-hidden="true"></span></Prompt>
+</Base>

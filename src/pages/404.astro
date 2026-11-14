@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Prompt from '../components/Prompt.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Not found">
+  <Prompt as="h1" cmd="cat page" label="Page not found" />
+  <p>cat: page: No such file or directory</p>
+  <p class="more"><a href={url('/')}>cd ~</a></p>
+</Base>

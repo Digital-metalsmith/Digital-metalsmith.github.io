@@ -1,0 +1,71 @@
+---
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/global.css';
+import { site } from '../site';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const here = Astro.url.pathname;
+const nav = [
+  { href: url('/about/'), text: 'about' },
+  { href: url('/projects/'), text: 'projects' },
+  { href: url('/writeups/'), text: 'writeups' },
+];
+const links = [
+  site.links.github && { href: site.links.github, text: 'github' },
+  site.links.linkedin && { href: site.links.linkedin, text: 'linkedin' },
+  site.links.email && { href: `mailto:${site.links.email}`, text: 'email' },
+  { href: url('/rss.xml'), text: 'rss' },
+].filter(Boolean) as { href: string; text: string }[];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0e0b" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} writeups`} href={url('/rss.xml')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="window">
+      <header class="titlebar">
+        <a class="home" href={url('/')} aria-label="Home">
+          <span class="prompt-user">{site.handle}@{site.host}</span><span class="prompt-sep">:~$</span>
+        </a>
+        <nav aria-label="Main">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={here.startsWith(item.href) ? 'page' : undefined}>
+                {item.text}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+      <main id="main">
+        <slot />
+      </main>
+      <footer>
+        <p>
+          {links.map((link) => <a href={link.href}>{link.text}</a>)}
+        </p>
+        <p class="dim">© {new Date().getFullYear()} {site.name}</p>
+      </footer>
+    </div>
+  </body>
+</html>
