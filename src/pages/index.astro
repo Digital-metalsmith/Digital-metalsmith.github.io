@@ -41,7 +41,4 @@ const latest = (await getWriteups()).slice(0, 3);
 
   <Prompt as="h2" cmd="ls -t writeups/ | head -3" label="Latest writeups" />
   <WriteupList posts={latest} />
-  <p class="more"><a href={url('/writeups/')}>all writeups</a></p>
-
-  <Prompt cmd=""><span class="cursor" aria-hidden="true"></span></Prompt>
-</Base>
+  <p class="more"><a href={url('/writeups/')}>all writeups</a></p></Base>

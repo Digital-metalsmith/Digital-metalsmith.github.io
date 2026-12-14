@@ -31,7 +31,7 @@ const links = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#16161e" />
+    <meta name="theme-color" content="#0e0b0a" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
@@ -42,11 +42,9 @@ const links = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="window">
-      <header class="titlebar">
-        <a class="home" href={url('/')} aria-label="Home">
-          <span class="prompt-user">{site.handle}@{site.host}</span><span class="prompt-sep">:~$</span>
-        </a>
+    <div class="page">
+      <header class="site-header">
+        <a class="home" href={url('/')}>{site.name}</a>
         <nav aria-label="Main">
           {
             nav.map((item) => (

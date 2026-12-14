@@ -6,6 +6,6 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://example.github.io',
   base: process.env.BASE_PATH || '/',
   markdown: {
-    shikiConfig: { theme: 'tokyo-night', wrap: false },
+    shikiConfig: { theme: 'gruvbox-dark-medium', wrap: false },
   },
 });
