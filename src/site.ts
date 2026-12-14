@@ -5,7 +5,7 @@ export const site = {
   host: 'portfolio',
   role: 'cybersecurity & digital forensics grad student',
   description:
-    'Portfolio and writeups from a cybersecurity and digital forensics grad student.',
+    'Portfolio and blog from a cybersecurity and digital forensics grad student.',
   // TODO: set your GitHub username. Leave a link empty ('') to hide it.
   links: {
     github: '',

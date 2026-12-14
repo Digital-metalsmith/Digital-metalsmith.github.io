@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Prompt from '../components/Prompt.astro';
-import WriteupList from '../components/WriteupList.astro';
+import PostList from '../components/PostList.astro';
 import { site } from '../site';
 import { url } from '../lib/url';
-import { getWriteups } from '../lib/writeups';
+import { getPosts } from '../lib/posts';
 import { projects } from '../data/projects';
 
-const latest = (await getWriteups()).slice(0, 3);
+const latest = (await getPosts()).slice(0, 3);
 ---
 
 <Base>
@@ -39,6 +39,6 @@ const latest = (await getWriteups()).slice(0, 3);
   </ul>
   <p class="more"><a href={url('/projects/')}>all projects</a></p>
 
-  <Prompt as="h2" cmd="ls -t writeups/ | head -3" label="Latest writeups" />
-  <WriteupList posts={latest} />
-  <p class="more"><a href={url('/writeups/')}>all writeups</a></p></Base>
+  <Prompt as="h2" cmd="ls -t blog/ | head -3" label="Latest posts" />
+  <PostList posts={latest} />
+  <p class="more"><a href={url('/blog/')}>all posts</a></p></Base>

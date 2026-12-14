@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prompt from '../../components/Prompt.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="CTF writeups, lab notes, tools and other posts.">
+  <Prompt as="h1" cmd="ls -lt blog/" label="Blog" />
+  <PostList posts={posts} />
+</Base>

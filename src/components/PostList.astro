@@ -1,10 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { url } from '../lib/url';
-import { isoDate } from '../lib/writeups';
+import { isoDate } from '../lib/posts';
 
 interface Props {
-  posts: CollectionEntry<'writeups'>[];
+  posts: CollectionEntry<'blog'>[];
 }
 const { posts } = Astro.props;
 ---
@@ -18,7 +18,7 @@ const { posts } = Astro.props;
         <li>
           <time datetime={post.data.date.toISOString()}>{isoDate(post.data.date)}</time>
           <div>
-            <a href={url(`/writeups/${post.id}/`)}>{post.data.title}</a>
+            <a href={url(`/blog/${post.id}/`)}>{post.data.title}</a>
             {post.data.draft && <span class="tag tag-warn">draft</span>}
             <p class="dim">{post.data.description}</p>
             {post.data.tags.length > 0 && (

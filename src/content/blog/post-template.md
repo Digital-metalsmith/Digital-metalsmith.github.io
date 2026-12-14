@@ -1,6 +1,6 @@
 ---
-title: Writeup template
-description: Copy this file to start a new writeup. Drafts are hidden from the published site.
+title: Post template
+description: Copy this file to start a new post. Drafts are hidden from the published site.
 date: 2026-11-13
 tags: [template, forensics]
 draft: true

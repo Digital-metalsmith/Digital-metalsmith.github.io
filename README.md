@@ -1,6 +1,6 @@
 # portfolio-site
 
-Dark, terminal-style portfolio and writeups site. Built with Astro, hosted on GitHub Pages.
+Dark, portfolio and blog site. Built with Astro, hosted on GitHub Pages.
 
 ## Run it
 
@@ -15,10 +15,10 @@ Dark, terminal-style portfolio and writeups site. Built with Astro, hosted on Gi
 | Name, role, footer links | `src/site.ts` |
 | About page | `src/pages/about.md` |
 | Projects | `src/data/projects.ts` |
-| Writeups | `src/content/writeups/*.md` |
+| Blog posts | `src/content/blog/*.md` |
 | Colours and layout | `src/styles/global.css` |
 
-New writeup: copy `src/content/writeups/writeup-template.md`, rename it, and set `draft: false` when it is ready.
+New post: copy `src/content/blog/post-template.md`, rename it, and set `draft: false` when it is ready.
 
 ## Deploy
 

@@ -15,7 +15,7 @@ const here = Astro.url.pathname;
 const nav = [
   { href: url('/about/'), text: 'about' },
   { href: url('/projects/'), text: 'projects' },
-  { href: url('/writeups/'), text: 'writeups' },
+  { href: url('/blog/'), text: 'blog' },
 ];
 const links = [
   site.links.github && { href: site.links.github, text: 'github' },
@@ -38,7 +38,7 @@ const links = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} writeups`} href={url('/rss.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href={url('/rss.xml')} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

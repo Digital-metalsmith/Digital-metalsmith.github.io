@@ -3,10 +3,10 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Prompt from '../../components/Prompt.astro';
 import { url } from '../../lib/url';
-import { getWriteups, isoDate } from '../../lib/writeups';
+import { getPosts, isoDate } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getWriteups();
+  const posts = await getPosts();
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 
@@ -15,7 +15,7 @@ const { Content } = await render(post);
 ---
 
 <Base title={post.data.title} description={post.data.description}>
-  <Prompt cmd={`cat ${post.id}.md`} path="~/writeups" />
+  <Prompt cmd={`cat ${post.id}.md`} path="~/blog" />
   <header class="post-meta">
     <h1>{post.data.title}</h1>
     <p class="dim">
@@ -27,5 +27,5 @@ const { Content } = await render(post);
   <article class="prose">
     <Content />
   </article>
-  <p class="more"><a href={url('/writeups/')}>cd ..</a></p>
+  <p class="more"><a href={url('/blog/')}>cd ..</a></p>
 </Base>

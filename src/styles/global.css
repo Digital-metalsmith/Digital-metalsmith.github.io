@@ -278,7 +278,7 @@ main > :first-child {
   content: '- ';
 }
 
-/* ---- prose (writeups, about) ---- */
+/* ---- prose (blog, about) ---- */
 .prose {
   overflow-wrap: break-word;
 }

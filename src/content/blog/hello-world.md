@@ -7,10 +7,10 @@ tags: [meta]
 
 <!-- PLACEHOLDER: replace or delete this post before you publish. -->
 
-This is the first entry. Writeups here will cover:
+This is the first entry. Posts here will cover:
 
 - CTF challenges, with the reasoning and the dead ends
 - forensics labs and artifact deep dives
 - notes on tools I build or test
 
-Each one is a Markdown file in `src/content/writeups/`.
+Each one is a Markdown file in `src/content/blog/`.
