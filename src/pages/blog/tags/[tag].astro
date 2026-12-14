@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Prompt from '../../../components/Prompt.astro';
+import PostList from '../../../components/PostList.astro';
+import TagList from '../../../components/TagList.astro';
+import { url } from '../../../lib/url';
+import { getPosts, getTags } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = await getTags();
+  return tags.map(([tag]) => ({
+    params: { tag },
+    props: { tag, tags, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, tags, posts } = Astro.props;
+---
+
+<Base title={`#${tag}`} description={`Blog posts tagged #${tag}.`}>
+  <Prompt as="h1" label={`Posts tagged #${tag}`} />
+  <TagList tags={tags} current={tag} />
+  <PostList posts={posts} />
+  <p class="more"><a href={url('/blog/')}>all posts</a></p>
+</Base>

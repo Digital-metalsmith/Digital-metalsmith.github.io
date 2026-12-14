@@ -2,12 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import Prompt from '../../components/Prompt.astro';
 import PostList from '../../components/PostList.astro';
-import { getPosts } from '../../lib/posts';
+import TagList from '../../components/TagList.astro';
+import { getPosts, getTags } from '../../lib/posts';
 
 const posts = await getPosts();
+const tags = await getTags();
 ---
 
 <Base title="Blog" description="CTF writeups, lab notes, tools and other posts.">
-  <Prompt as="h1" cmd="ls -lt blog/" label="Blog" />
+  <Prompt as="h1" label="Blog" />
+  <TagList tags={tags} />
   <PostList posts={posts} />
 </Base>

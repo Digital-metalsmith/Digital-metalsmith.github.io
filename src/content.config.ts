@@ -8,7 +8,11 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
+    // Lowercase, spaces to dashes, so "CTF" and "ctf" are the same tag.
+    tags: z
+      .array(z.string())
+      .default([])
+      .transform((tags) => [...new Set(tags.map((t) => t.trim().toLowerCase().replace(/\s+/g, '-')))]),
     draft: z.boolean().default(false),
   }),
 });

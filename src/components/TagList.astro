@@ -1,0 +1,25 @@
+---
+// A line of clickable #tags. Pass counts to show "(n)" after each.
+import { url } from '../lib/url';
+import { tagUrl } from '../lib/posts';
+
+interface Props {
+  tags: string[] | [string, number][];
+  current?: string;
+}
+const { tags, current } = Astro.props;
+const items = tags.map((t) => (Array.isArray(t) ? t : ([t, undefined] as const)));
+---
+
+{
+  items.length > 0 && (
+    <p class="tags">
+      {items.map(([tag, count]) => (
+        <a class="tag" href={url(tagUrl(tag))} aria-current={tag === current ? 'page' : undefined}>
+          #{tag}
+          {count !== undefined && <span class="count">({count})</span>}
+        </a>
+      ))}
+    </p>
+  )
+}

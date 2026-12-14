@@ -217,6 +217,24 @@ main > :first-child {
   font-family: var(--mono);
   font-size: 0.85rem;
 }
+a.tag {
+  text-decoration: none;
+}
+a.tag:hover,
+a.tag[aria-current='page'] {
+  color: var(--accent);
+}
+.tag .count {
+  margin-left: 0.3ch;
+  opacity: 0.7;
+}
+.heading + .tags {
+  margin: -0.25rem 0 1.5rem;
+  line-height: 2;
+}
+.post-meta time + .tag {
+  margin-left: 1ch;
+}
 .listing.wide .tag {
   color: var(--text);
   padding-top: 0.1rem;

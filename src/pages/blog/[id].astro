@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Prompt from '../../components/Prompt.astro';
 import { url } from '../../lib/url';
-import { getPosts, isoDate } from '../../lib/posts';
+import { getPosts, isoDate, tagUrl } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -20,7 +20,7 @@ const { Content } = await render(post);
     <h1>{post.data.title}</h1>
     <p class="dim">
       <time datetime={post.data.date.toISOString()}>{isoDate(post.data.date)}</time>
-      {post.data.tags.map((tag) => <span class="tag"> #{tag}</span>)}
+      {post.data.tags.map((tag) => <a class="tag" href={url(tagUrl(tag))}>#{tag}</a>)}
       {post.data.draft && <span class="tag tag-warn">draft</span>}
     </p>
   </header>
