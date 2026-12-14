@@ -1,6 +1,8 @@
 # portfolio-site
 
-Dark, portfolio and blog site. Built with Astro, hosted on GitHub Pages.
+Dark portfolio and blog site. Built with Astro, hosted on GitHub Pages.
+
+Step-by-step help (editing, posts, tags, publishing): `HELP.txt`.
 
 ## Run it
 

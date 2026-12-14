@@ -1,0 +1,119 @@
+PORTFOLIO SITE HELP
+===================
+
+Folder:   ~/Work/Code/apps/portfolio-site
+Live at:  https://digital-metalsmith.github.io   (after first push)
+Built with Astro. Pages are plain text files. GitHub builds and publishes them.
+
+
+HOW IT WORKS (big picture)
+--------------------------
+1. You edit text files in this folder (nvim).
+2. You preview on your laptop with `npm run dev`.
+3. You commit and push to GitHub.
+4. GitHub Actions (.github/workflows/deploy.yml) builds the site and
+   publishes it. Takes 1-2 min. You never upload anything by hand.
+
+
+WHERE THINGS LIVE
+-----------------
+Name, role, footer links    src/site.ts
+                            (github/linkedin/email: empty '' = hidden)
+Home page intro             src/pages/index.astro  (the <p> text near the top)
+About page                  src/pages/about.md
+Projects                    src/data/projects.ts
+Blog posts                  src/content/blog/*.md   (one file per post)
+Colours, fonts, spacing     src/styles/global.css   (3 colours at the top)
+Code block colours          astro.config.mjs        (shikiConfig theme)
+Tab icon                    public/favicon.svg
+Images for posts            public/   (use as /name.png in a post)
+
+
+PREVIEW ON YOUR LAPTOP
+----------------------
+[ ] cd ~/Work/Code/apps/portfolio-site
+[ ] npm run dev
+[ ] open http://localhost:4321
+[ ] edit files, save, page reloads by itself
+[ ] Ctrl+C in the terminal to stop
+
+Drafts SHOW in preview, but are HIDDEN on the live site.
+
+
+WRITE A BLOG POST
+-----------------
+[ ] cp src/content/blog/post-template.md src/content/blog/my-post-name.md
+      file name = web address: /blog/my-post-name/
+[ ] edit the top block (between the --- lines):
+
+      ---
+      title: My post title
+      description: One line shown in the post list.
+      date: 2026-12-14
+      tags: [ctf, forensics]
+      draft: true
+      ---
+
+[ ] write the post below it in Markdown (## headings, - lists, ``` code)
+[ ] preview with npm run dev
+[ ] when ready: change draft: true  ->  draft: false
+[ ] commit + push (see PUBLISH)
+
+Tags:
+- anything you put in tags: [...] becomes clickable automatically
+- each tag gets its own page: /blog/tags/<tag>/
+- capitals and spaces are fixed for you: "CTF" = "ctf", "dead ends" = "dead-ends"
+- reuse existing tags so they do not split (forensic vs forensics)
+
+The "Hello, world" post (src/content/blog/hello-world.md) is a placeholder.
+Delete or replace it before going live.
+
+
+ADD OR EDIT A PROJECT
+---------------------
+[ ] open src/data/projects.ts
+[ ] copy one { ... }, block, change the fields
+      name, summary (one line), details (bullets), stack, status
+      status = 'active' | 'done' | 'paused'
+      repo = full GitHub URL (optional)
+[ ] keep the commas between blocks
+
+
+PUBLISH (every time)
+--------------------
+[ ] git status                 see what changed
+[ ] git add -A
+[ ] git commit -m "what you changed"
+[ ] git push
+[ ] wait 1-2 min, refresh the live site
+[ ] if it did not update: GitHub repo > Actions tab > look for a red X
+
+ONE-TIME SETUP (before the first push)
+[ ] GitHub repo > Settings > Pages > Source > "GitHub Actions"
+[ ] fill in links in src/site.ts
+[ ] delete/replace the Hello, world post
+
+
+UNDO
+----
+Throw away unsaved edits to one file:   git restore src/pages/about.md
+See recent commits:                      git log --oneline -5
+Undo the last commit (keep the edits):   git reset --soft HEAD~1   (only BEFORE pushing)
+
+
+NPM WARNINGS
+------------
+"4 moderate severity vulnerabilities" (css-what):
+- inside Astro's build tools, only runs on your laptop at build time
+- nothing from it ships to visitors
+- do NOT run `npm audit fix --force` (it downgrades Astro, can break site)
+- fix later with `npm update` once Astro ships a patched version
+
+
+TROUBLESHOOTING
+---------------
+npm run dev says "astro: not found"   ->  run `npm install` once
+Page shows an error after an edit     ->  read the red text, usually a typo
+                                          in the --- block (missing quote,
+                                          bad date, tags not in [ ])
+Port in use                           ->  another dev server is running; Ctrl+C it
