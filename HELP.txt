@@ -42,7 +42,11 @@ Drafts SHOW in preview, but are HIDDEN on the live site.
 
 WRITE A BLOG POST
 -----------------
-[ ] cp src/content/blog/post-template.md src/content/blog/my-post-name.md
+[ ] copy a template (both start as drafts, so they never go live by accident):
+      CTF / forensics writeup:
+        cp src/content/blog/ctf-template.md src/content/blog/my-post-name.md
+      anything else:
+        cp src/content/blog/general-template.md src/content/blog/my-post-name.md
       file name = web address: /blog/my-post-name/
 [ ] edit the top block (between the --- lines):
 
