@@ -5,7 +5,7 @@ description: Who I am, what I work on and how to reach me.
 cmd: cat about.md
 ---
 
-Hi, I'm Ben, a grad student studying digital forensics at Champlain College, with a background in cybersecurity. Previously I received my undergrad at Boise State University, and before all of this, a long time ago, I was a welder and an artist (I do in fact also hold a BFA).
+Hi, I'm Ben, a grad student studying digital forensics at Champlain College, with a background in cybersecurity. Previously I received my undergrad at Boise State University, and before all of this, a long time ago, I was a metal fabricator.
 
 ## What I am interested in
 
