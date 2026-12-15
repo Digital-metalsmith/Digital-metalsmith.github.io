@@ -20,23 +20,11 @@ export const projects: Project[] = [
     status: 'active',
   },
   {
-    name: 'laptop-soc',
-    summary: 'A lightweight security operations setup that runs on a single laptop.',
-    details: [
-      'Host telemetry from auditd and osquery, network alerts from Suricata.',
-      'Scheduled lynis and rkhunter audits, with triage reports.',
-      'A tmux dashboard for alerts, hunting and status at a glance.',
-    ],
-    stack: ['auditd', 'Suricata', 'osquery', 'Bash', 'tmux'],
-    status: 'active',
-  },
-  {
     name: 'local-agents',
     summary: 'Local AI agents for notes, research and security work, each with its own job.',
     details: [
       'Runs on local models, so sensitive material stays on the machine.',
       'Agents run as separate Linux users to limit what each one can touch.',
-      'Every agent action is logged and reviewable from the SOC.',
     ],
     stack: ['Ollama', 'Linux', 'Bash'],
     status: 'active',

@@ -6,10 +6,10 @@ export const site = {
   role: 'cybersecurity & digital forensics grad student',
   description:
     'Portfolio and blog from a cybersecurity and digital forensics grad student.',
-  // TODO: set your GitHub username. Leave a link empty ('') to hide it.
+  // Leave a link empty ('') to hide it.
   links: {
-    github: '',
-    linkedin: '',
+    github: 'https://github.com/Digital-metalsmith',
+    linkedin: 'https://www.linkedin.com/in/bakerbencyberstudent',
     email: '',
   },
 };

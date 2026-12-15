@@ -69,10 +69,6 @@ Tags:
 - capitals and spaces are fixed for you: "CTF" = "ctf", "dead ends" = "dead-ends"
 - reuse existing tags so they do not split (forensic vs forensics)
 
-The "Hello, world" post (src/content/blog/hello-world.md) is a placeholder.
-Delete or replace it before going live.
-
-
 ADD OR EDIT A PROJECT
 ---------------------
 [ ] open src/data/projects.ts
@@ -95,7 +91,6 @@ PUBLISH (every time)
 ONE-TIME SETUP (before the first push)
 [ ] GitHub repo > Settings > Pages > Source > "GitHub Actions"
 [ ] fill in links in src/site.ts
-[ ] delete/replace the Hello, world post
 
 
 UNDO

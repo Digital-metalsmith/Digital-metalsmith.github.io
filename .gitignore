@@ -3,3 +3,19 @@ dist/
 .astro/
 .env
 .env.*
+
+# Local AI agents and models: never publish
+.claude/
+.codex/
+.agents/
+.pi/
+.omp/
+.gemini/
+.ollama/
+.aider*
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+*.gguf
+*.safetensors
